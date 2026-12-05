@@ -17,9 +17,21 @@ npm run build
 
 Astro writes the static site to `dist/`.
 
-## Netlify
+## Cloudflare
 
-The included `netlify.toml` configures Netlify to run `npm run build` and publish `dist`. In Netlify, import this repository, keep the detected settings, and add the custom domain after the first successful deploy.
+The site is served by Cloudflare Workers as static files (see `wrangler.jsonc`). In Cloudflare, go to Workers & Pages, create an application, import this repository, and use:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+Every push to `main` rebuilds and publishes the site. Add molliewilliamsdrph.com under the Worker's Settings, then Domains & Routes, once the domain's DNS is on Cloudflare.
+
+## Search and AI visibility
+
+- `public/robots.txt` allows all crawlers and points to the sitemap.
+- `src/pages/sitemap.xml.ts` builds `/sitemap.xml` from the pages in `src/pages`.
+- `public/llms.txt` summarizes the site for AI tools. Update it when pages change.
+- `src/layouts/BaseLayout.astro` adds canonical links, social preview tags, and Person/WebSite structured data to every page.
 
 ## Privacy
 

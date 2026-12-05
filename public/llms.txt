@@ -1,0 +1,20 @@
+# Mollie Williams, DrPH — AI in Public Health
+
+> Practical tools and writing to help public health professionals understand how AI affects their work, by Mollie Williams, MPH, DrPH. Includes a free, private AI impact assessment, a personalized AI skill-plan builder, and AI coaching and training for individuals and organizations.
+
+Mollie Williams is Vice President, Evidence and Insights and head of the Policy Center at Mission Mobile Medical. She holds an MPH from the University of Michigan and a DrPH in Health Policy and Management from the University of North Carolina at Chapel Hill. She is co-author of the public health textbook Health Program Planning and Evaluation, and previously lectured at Harvard Medical School on social medicine, health equity, and global health. She writes a weekly Substack newsletter on AI and public health.
+
+The assessment and skill builder run entirely in the visitor's browser. No answers are submitted or stored. Results are heuristic estimates, not employment predictions.
+
+## Pages
+
+- [Home](https://molliewilliamsdrph.com/): Overview of the site's tools and newsletter for public health professionals.
+- [AI impact assessment](https://molliewilliamsdrph.com/assess/): Free, confidential assessment that maps how AI may change day-to-day work across more than 20 public health roles.
+- [AI skill builder](https://molliewilliamsdrph.com/skills/): Builds a practical AI learning plan tailored to a public health role and level of readiness.
+- [AI coaching and training](https://molliewilliamsdrph.com/coaching/): One-on-one coaching ($75 for 60 minutes, $100 for 90 minutes) and custom team training for businesses and nonprofits using Claude, ChatGPT, agents, and recurring tasks.
+- [About](https://molliewilliamsdrph.com/about/): Background on Mollie Williams and why she built the assessment.
+
+## Elsewhere
+
+- [Newsletter on Substack](https://molliewilliamsdrph.substack.com/): Essays on how AI is reshaping public health practice, written for practitioners.
+- Contact: mollie@molliewilliamsdrph.com
