@@ -5,10 +5,20 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   noindex?: boolean;
+  /** Page-specific schema.org nodes, added to the shared @graph. */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description, image = '/images/hero-explorer.webp', noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  image = '/images/og-default.jpg',
+  imageAlt = 'Illustration of a person exploring a city with a beam of light',
+  noindex = false,
+  schema = [],
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
 
@@ -23,22 +33,56 @@ const structuredData = {
       url: 'https://molliewilliamsdrph.com/',
       email: 'mailto:mollie@molliewilliamsdrph.com',
       image: new URL('/images/mollie-headshot.jpeg', Astro.site).href,
+      description:
+        'Public health leader and writer on AI and the public health workforce. Vice President, Evidence and Insights and head of the Policy Center at Mission Mobile Medical.',
       jobTitle: 'Vice President, Evidence and Insights',
       worksFor: { '@type': 'Organization', name: 'Mission Mobile Medical' },
       alumniOf: [
         { '@type': 'CollegeOrUniversity', name: 'University of North Carolina at Chapel Hill' },
         { '@type': 'CollegeOrUniversity', name: 'University of Michigan' },
       ],
-      knowsAbout: ['Public health', 'Artificial intelligence', 'Health policy', 'Program evaluation'],
+      hasCredential: [
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'degree',
+          name: 'Doctor of Public Health (DrPH), Health Policy and Management',
+          recognizedBy: { '@type': 'CollegeOrUniversity', name: 'University of North Carolina at Chapel Hill' },
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'degree',
+          name: 'Master of Public Health (MPH)',
+          recognizedBy: { '@type': 'CollegeOrUniversity', name: 'University of Michigan' },
+        },
+      ],
+      knowsAbout: [
+        'Public health',
+        'Artificial intelligence',
+        'AI in public health',
+        'Public health workforce',
+        'Health policy',
+        'Program planning and evaluation',
+        'Health equity',
+      ],
       sameAs: ['https://molliewilliamsdrph.substack.com/'],
+    },
+    {
+      '@type': 'Book',
+      '@id': 'https://molliewilliamsdrph.com/#health-program-planning-and-evaluation',
+      name: 'Health Program Planning and Evaluation',
+      author: { '@id': 'https://molliewilliamsdrph.com/#mollie' },
     },
     {
       '@type': 'WebSite',
       '@id': 'https://molliewilliamsdrph.com/#website',
       url: 'https://molliewilliamsdrph.com/',
       name: 'AI in Public Health',
+      description: 'Practical tools and writing for public health professionals on AI, by Mollie Williams, MPH, DrPH.',
+      inLanguage: 'en-US',
       author: { '@id': 'https://molliewilliamsdrph.com/#mollie' },
+      publisher: { '@id': 'https://molliewilliamsdrph.com/#mollie' },
     },
+    ...schema,
   ],
 };
 ---
@@ -47,7 +91,7 @@ const structuredData = {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#fcfbf8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -63,10 +107,15 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="author" content="Mollie Williams, MPH, DrPH" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for AI tools" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
