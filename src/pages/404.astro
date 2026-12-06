@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Page not found | AI in Public Health" description="This page does not exist." noindex>
+  <Header />
+  <main class="not-found">
+    <h1>Page not found</h1>
+    <p>This page doesn’t exist or has moved.</p>
+    <p><a href="/">Go to the home page</a></p>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .not-found { max-width: 42rem; margin: 0 auto; padding: 6rem 1.5rem; }
+  .not-found p { margin-top: 1rem; }
+</style>
