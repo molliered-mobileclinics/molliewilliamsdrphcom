@@ -1,14 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import UtilityHeader from '../components/UtilityHeader.astro';
+
+const pageUrl = 'https://molliewilliamsdrph.com/skills/';
+const schema = [
+  {
+    '@type': 'WebApplication',
+    '@id': `${pageUrl}#app`,
+    name: 'AI skill builder for public health professionals',
+    url: pageUrl,
+    description:
+      'A free, private tool that builds a three-step AI learning plan based on your public health role, career stage, confidence with AI, and available time.',
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Any (runs in a web browser)',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    audience: { '@type': 'Audience', audienceType: 'Public health professionals' },
+    author: { '@id': 'https://molliewilliamsdrph.com/#mollie' },
+  },
+];
 ---
 
-<BaseLayout title="AI Skill Builder | AI in Public Health" description="Create a practical AI learning plan tailored to your public health role.">
-  <UtilityHeader label="SKILL BUILDER" backHref="/assess" backText="Back to assessment" image="/images/hero-city.webp" imageAlt="Colorful painted cityscape" />
+<BaseLayout title="AI Skill Plan Builder for Public Health Professionals" description="Build a free, private AI learning plan for your public health role, career stage, comfort with AI, and the time you have each week." schema={schema}>
+  <UtilityHeader label="SKILL BUILDER" backHref="/assess/" backText="Back to assessment" image="/images/hero-city.webp" imageAlt="Colorful painted cityscape" width={1456} height={728} />
   <main class="builder">
     <section id="builder-form" class="inner">
       <h1>Build your skill plan</h1>
-      <p>Tell us a bit more about yourself so we can create a personalized development plan based on your assessment results.</p>
+      <p>Tell us a bit more about yourself so we can create a personalized development plan based on your <a class="inline-link" href="/assess/">AI impact assessment</a> results. The skill builder runs in your browser. Your answers are not sent anywhere or stored on a server.</p>
 
       <fieldset><legend>Career stage</legend><div class="choice-grid stage-grid">
         <button type="button" data-choice="stage" data-value="Student / Early career">Student / Early career <small>0–2 years</small></button>
@@ -39,15 +57,15 @@ import UtilityHeader from '../components/UtilityHeader.astro';
 
     <section id="plan" class="inner" hidden>
       <p class="eyebrow">Your personalized plan</p>
-      <h1>A practical path to AI fluency</h1>
+      <h2 class="plan-heading">A practical path to AI fluency</h2>
       <p id="plan-intro" class="plan-intro"></p>
       <div class="plan-meta"><span id="meta-role"></span><span id="meta-stage"></span><span id="meta-time"></span></div>
       <div class="plan-grid">
-        <article><span>01</span><h2>Build a safe foundation</h2><p>Learn what generative AI can and cannot do, then establish a simple checklist for privacy, bias, verification, and appropriate use in your work.</p><ul><li>Choose one approved AI tool</li><li>Practice removing sensitive information</li><li>Verify every output against a trusted source</li></ul></article>
-        <article><span>02</span><h2>Practice on a real workflow</h2><p id="workflow-copy">Select one repetitive, low-risk task and redesign it with AI as a first-draft partner—not a final decision-maker.</p><ul><li>Write a reusable prompt</li><li>Compare time and quality</li><li>Document where human judgment mattered</li></ul></article>
-        <article><span>03</span><h2>Share and scale</h2><p>Turn what works into a small, responsible practice others can understand. Keep measuring quality, equity, and real-world usefulness.</p><ul><li>Create a one-page playbook</li><li>Invite peer feedback</li><li>Revisit the workflow monthly</li></ul></article>
+        <article><span>01</span><h3>Build a safe foundation</h3><p>Learn what generative AI can and cannot do, then establish a simple checklist for privacy, bias, verification, and appropriate use in your work.</p><ul><li>Choose one approved AI tool</li><li>Practice removing sensitive information</li><li>Verify every output against a trusted source</li></ul></article>
+        <article><span>02</span><h3>Practice on a real workflow</h3><p id="workflow-copy">Select one repetitive, low-risk task and redesign it with AI as a first-draft partner—not a final decision-maker.</p><ul><li>Write a reusable prompt</li><li>Compare time and quality</li><li>Document where human judgment mattered</li></ul></article>
+        <article><span>03</span><h3>Share and scale</h3><p>Turn what works into a small, responsible practice others can understand. Keep measuring quality, equity, and real-world usefulness.</p><ul><li>Create a one-page playbook</li><li>Invite peer feedback</li><li>Revisit the workflow monthly</li></ul></article>
       </div>
-      <aside class="weekly"><div><p class="eyebrow">Your weekly rhythm</p><h2 id="weekly-title"></h2></div><p id="weekly-copy"></p></aside>
+      <aside class="weekly"><div><p class="eyebrow">Your weekly rhythm</p><h3 id="weekly-title"></h3></div><p id="weekly-copy"></p></aside>
       <div class="plan-actions"><button class="back-link" id="edit-plan" type="button">← Edit my answers</button><a class="button button-dark" href="https://molliewilliamsdrph.substack.com/" target="_blank" rel="noreferrer">Keep learning on Substack →</a></div>
     </section>
   </main>
@@ -85,7 +103,8 @@ import UtilityHeader from '../components/UtilityHeader.astro';
 
 <style>
   .builder { padding: clamp(4rem, 7vw, 7rem) 1.25rem 8rem; }
-  .builder h1 { font-size: clamp(3rem, 5.2vw, 5.3rem); }
+  .builder h1, .builder .plan-heading { font-size: clamp(3rem, 5.2vw, 5.3rem); }
+  .inline-link { text-decoration: underline; text-underline-offset: .2em; }
   .builder .inner > p:not(.eyebrow) { max-width: 46rem; margin: 1.25rem 0 3.5rem; font-size: 1.08rem; }
   fieldset { margin: 0 0 3rem; padding: 0; border: 0; }
   legend, .goal > span { display: block; width: 100%; margin-bottom: 1rem; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
@@ -106,11 +125,11 @@ import UtilityHeader from '../components/UtilityHeader.astro';
   .plan-grid article { min-height: 29rem; padding: 2rem; border-right: 1px solid var(--line); }
   .plan-grid article:last-child { border-right: 0; }
   .plan-grid article > span { display: block; margin-bottom: 3rem; color: var(--orange); font-size: .78rem; font-weight: 600; }
-  .plan-grid h2 { font-size: 2rem; }
+  .plan-grid h3 { font-size: 2rem; }
   .plan-grid ul { padding-left: 1.1rem; color: var(--muted); line-height: 1.8; }
   .weekly { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; margin: 3rem 0; padding: 3rem; background: var(--ink); color: white; }
   .weekly .eyebrow, .weekly p { color: #d7d4cd; }
-  .weekly h2 { font-size: 2.4rem; }
+  .weekly h3 { font-size: 2.4rem; }
   .plan-actions { display: flex; align-items: center; justify-content: space-between; }
   @media (max-width: 800px) { .choice-grid, .time-grid { grid-template-columns: 1fr 1fr; } .plan-grid { grid-template-columns: 1fr; } .plan-grid article { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); } .weekly { grid-template-columns: 1fr; gap: 1rem; } }
   @media (max-width: 520px) { .choice-grid, .time-grid { grid-template-columns: 1fr; } .plan-actions { align-items: stretch; flex-direction: column; gap: 1.5rem; } }

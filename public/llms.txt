@@ -4,15 +4,23 @@
 
 Mollie Williams is Vice President, Evidence and Insights and head of the Policy Center at Mission Mobile Medical. She holds an MPH from the University of Michigan and a DrPH in Health Policy and Management from the University of North Carolina at Chapel Hill. She is co-author of the public health textbook Health Program Planning and Evaluation, and previously lectured at Harvard Medical School on social medicine, health equity, and global health. She writes a weekly Substack newsletter on AI and public health.
 
-The assessment and skill builder run entirely in the visitor's browser. No answers are submitted or stored. Results are heuristic estimates, not employment predictions.
+The assessment and skill builder run entirely in the visitor's browser. No answers are sent to a server or stored by the site. Results are heuristic estimates, not employment predictions.
 
 ## Pages
 
 - [Home](https://molliewilliamsdrph.com/): Overview of the site's tools and newsletter for public health professionals.
-- [AI impact assessment](https://molliewilliamsdrph.com/assess/): Free, confidential assessment that maps how AI may change day-to-day work across more than 20 public health roles.
-- [AI skill builder](https://molliewilliamsdrph.com/skills/): Builds a practical AI learning plan tailored to a public health role and level of readiness.
+- [AI impact assessment](https://molliewilliamsdrph.com/assess/): Free, confidential assessment that estimates how AI may change day-to-day work across 25 public health roles and 20 common public health tasks.
+- [AI skill builder](https://molliewilliamsdrph.com/skills/): Builds a practical AI learning plan based on a public health role, career stage, confidence with AI, and weekly time available.
 - [AI coaching and training](https://molliewilliamsdrph.com/coaching/): One-on-one coaching ($150 for 60 minutes, $200 for 90 minutes, with a free 30-minute intro session) and custom team training for businesses and nonprofits using Claude, ChatGPT, agents, and recurring tasks.
 - [About](https://molliewilliamsdrph.com/about/): Background on Mollie Williams and why she built the assessment.
+
+## How the AI impact assessment works
+
+- Choose the closest of 25 public health roles, grouped into seven areas: epidemiology and data; programs and operations; environmental and regulatory; community and clinical; policy and communications; research and informatics; leadership and specialty.
+- The assessment loads a typical mix of 20 public health tasks for that role. Adjust the mix so it adds up to 100 percent of your time.
+- Results show the share of work that is likely automatable, AI-augmented, or deeply human, plus the top tasks driving the result.
+- It draws on major U.S. public health workforce taxonomies and current AI capability research. It is an early version.
+- Limits: results describe tasks, not individuals. They are heuristic estimates, not predictions about job loss.
 
 ## Elsewhere
 

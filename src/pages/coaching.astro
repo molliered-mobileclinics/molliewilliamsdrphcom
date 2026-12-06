@@ -5,25 +5,57 @@ import Footer from '../components/Footer.astro';
 import Arrow from '../components/Arrow.astro';
 
 const bookingLink = 'mailto:mollie@molliewilliamsdrph.com?subject=AI%20coaching%20and%20training%20inquiry';
+const pageUrl = 'https://molliewilliamsdrph.com/coaching/';
 
-const serviceData = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'One-on-one AI coaching',
-  serviceType: 'AI coaching and training',
-  description: 'One-on-one coaching on using Claude and ChatGPT for real work, setting up agents, and building recurring tasks.',
-  url: 'https://molliewilliamsdrph.com/coaching/',
-  provider: { '@id': 'https://molliewilliamsdrph.com/#mollie' },
-  offers: [
-    { '@type': 'Offer', name: 'Intro session (30 minutes)', price: '0', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Coaching session (60 minutes)', price: '150', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Coaching session (90 minutes)', price: '200', priceCurrency: 'USD' },
-  ],
-};
+const faqs = [
+  { q: 'Do I need any technical background?', a: 'No. If you can write an email, you can learn this. I explain things in plain language and go at your pace.' },
+  { q: 'Which tool should I use, Claude or ChatGPT?', a: 'Both are good. I will help you choose based on your work and what you already pay for, and the skills carry over between them.' },
+  { q: 'What should I bring to a session?', a: 'A real task you want help with, and a laptop with Claude or ChatGPT open. A paid account helps for agents and recurring tasks, but it is not required to start.' },
+  { q: 'Do you work with teams outside of nonprofits?', a: 'Yes. I work with businesses, nonprofits, and foundations of any size.' },
+  { q: 'How much does AI coaching cost?', a: 'One-on-one coaching is $150 for 60 minutes or $200 for 90 minutes, and the first 30-minute intro session is free. Custom training for organizations is quoted after a conversation about your goals and team.' },
+];
+
+const schema = [
+  {
+    '@type': 'Service',
+    '@id': `${pageUrl}#coaching`,
+    name: 'One-on-one AI coaching',
+    serviceType: 'AI coaching',
+    url: pageUrl,
+    description:
+      'Coaching built around your real work: use Claude or ChatGPT well, set up an agent for a multistep job, and build recurring tasks that run daily or weekly.',
+    provider: { '@id': 'https://molliewilliamsdrph.com/#mollie' },
+    offers: [
+      { '@type': 'Offer', name: 'Free 30-minute intro session', price: '0', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: '60-minute coaching session', price: '150', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: '90-minute coaching session', price: '200', priceCurrency: 'USD' },
+    ],
+  },
+  {
+    '@type': 'Service',
+    '@id': `${pageUrl}#training`,
+    name: 'Custom AI training for businesses and nonprofits',
+    serviceType: 'AI training',
+    url: pageUrl,
+    description:
+      'Training designed around an organization’s actual work: AI basics, practical uses such as grant writing and reporting, agents and recurring tasks, and responsible use of organizational data.',
+    provider: { '@id': 'https://molliewilliamsdrph.com/#mollie' },
+    audience: { '@type': 'BusinessAudience', audienceType: 'Businesses, nonprofits, and foundations' },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    url: pageUrl,
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
 ---
 
-<BaseLayout title="AI Coaching and Training | Mollie Williams, DrPH" description="Practical one-on-one AI coaching and custom training for businesses and nonprofits using Claude, ChatGPT, agents, and recurring tasks.">
-  <script type="application/ld+json" set:html={JSON.stringify(serviceData)} slot="head" />
+<BaseLayout title="AI Coaching and Training | Mollie Williams, DrPH" description="One-on-one AI coaching ($150 for 60 minutes, $200 for 90, free 30-minute intro) and custom team training on Claude, ChatGPT, agents, and recurring tasks." schema={schema}>
   <Header active="coaching" />
   <main>
     <section class="coaching-hero">
@@ -37,7 +69,7 @@ const serviceData = {
         </div>
       </div>
       <div class="hero-visual">
-        <img src="/images/hero-buildings.webp" alt="A path through modern buildings, representing practical progress with AI" />
+        <img src="/images/hero-buildings.webp" alt="A path through modern buildings, representing practical progress with AI" width="1024" height="1024" fetchpriority="high" />
         <p>One-on-one coaching for individuals.<br />Custom training for teams.</p>
       </div>
     </section>
@@ -99,7 +131,7 @@ const serviceData = {
     </section>
 
     <section class="about-coach">
-      <div class="portrait"><img src="/images/mollie-headshot.jpeg" alt="Mollie Williams, DrPH" /></div>
+      <div class="portrait"><img src="/images/mollie-headshot.webp" alt="Portrait of Mollie Williams, DrPH" width="928" height="1120" loading="lazy" decoding="async" /></div>
       <div class="about-copy">
         <p class="eyebrow">About me</p>
         <h2>Practical guidance, grounded in real work.</h2>
@@ -124,10 +156,7 @@ const serviceData = {
     <section class="faq">
       <div class="faq-heading"><p class="eyebrow">Questions</p><h2>Good to know.</h2></div>
       <div class="faq-list">
-        <details open><summary>Do I need any technical background?</summary><p>No. If you can write an email, you can learn this. I explain things in plain language and go at your pace.</p></details>
-        <details><summary>Which tool should I use, Claude or ChatGPT?</summary><p>Both are good. I will help you choose based on your work and what you already pay for, and the skills carry over between them.</p></details>
-        <details><summary>What should I bring to a session?</summary><p>A real task you want help with, and a laptop with Claude or ChatGPT open. A paid account helps for agents and recurring tasks, but it is not required to start.</p></details>
-        <details><summary>Do you work with teams outside of nonprofits?</summary><p>Yes. I work with businesses, nonprofits, and foundations of any size.</p></details>
+        {faqs.map((item, index) => <details open={index === 0}><summary>{item.q}</summary><p>{item.a}</p></details>)}
       </div>
     </section>
 

@@ -2,10 +2,59 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import UtilityHeader from '../components/UtilityHeader.astro';
 import { roleGroups, taskNames, taskDescriptions, defaultMixes } from '../data/assessment';
+
+const roleCount = roleGroups.reduce((sum, group) => sum + group.roles.length, 0);
+const taskCount = taskNames.length;
+const pageUrl = 'https://molliewilliamsdrph.com/assess/';
+
+const faqs = [
+  {
+    q: 'How does the AI impact assessment work?',
+    a: `Choose the role closest to yours from ${roleCount} public health roles. The assessment loads a typical mix of ${taskCount} common public health tasks for that role. Adjust the mix to match how you spend your time. You then see what share of your work is likely automatable, AI-augmented, or deeply human, and which tasks drive that result.`,
+  },
+  {
+    q: 'Is my information private?',
+    a: 'Yes. The assessment runs entirely in your browser. Your answers are not sent to a server or stored by this site. They stay in your browser tab only so the skill builder can use them.',
+  },
+  {
+    q: 'Does the assessment predict whether I will lose my job?',
+    a: 'No. Results are heuristic estimates based on current AI capabilities. They describe how AI may affect tasks, not employment outcomes for any person or role.',
+  },
+  {
+    q: 'What is the assessment based on?',
+    a: 'It draws on major U.S. public health workforce taxonomies and current AI capability research. It was built by Mollie Williams, MPH, DrPH, and is an early version that will keep improving.',
+  },
+];
+
+const schema = [
+  {
+    '@type': 'WebApplication',
+    '@id': `${pageUrl}#app`,
+    name: 'AI impact assessment for public health professionals',
+    url: pageUrl,
+    description: `A free, private tool that estimates how AI may change day-to-day work across ${roleCount} public health roles and ${taskCount} common tasks.`,
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Any (runs in a web browser)',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    audience: { '@type': 'Audience', audienceType: 'Public health professionals' },
+    author: { '@id': 'https://molliewilliamsdrph.com/#mollie' },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    url: pageUrl,
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
 ---
 
-<BaseLayout title="Personal AI Impact Assessment | AI in Public Health" description="A free, private AI impact assessment designed for public health professionals.">
-  <UtilityHeader label="ASSESSMENT" imageAlt="Illustrated train arriving at a station" />
+<BaseLayout title="Free AI Impact Assessment for Public Health Roles" description={`Free, private assessment of how AI may change your public health work. Pick from ${roleCount} roles, adjust your task mix, and see results in minutes.`} schema={schema}>
+  <UtilityHeader label="ASSESSMENT" imageAlt="Illustrated train arriving at a station" width={1024} height={1024} />
   <main class="assessment-shell">
     <ol class="steps" aria-label="Assessment progress"><li class="active" data-progress="1"><b>1</b> Select role</li><li data-progress="2"><b>2</b> Edit task mix</li><li data-progress="3"><b>3</b> Results preview</li></ol>
 
@@ -23,7 +72,7 @@ import { roleGroups, taskNames, taskDescriptions, defaultMixes } from '../data/a
 
     <section class="assessment-step" id="mix-step" hidden>
       <div class="inner">
-        <div class="step-title"><div><h1>Customize your task mix</h1><p>Adjust to reflect how you actually spend your time. Role: <strong id="selected-role"></strong></p></div><button class="reset" type="button" id="reset-mix">↻ Reset defaults</button></div>
+        <div class="step-title"><div><h2 class="step-heading">Customize your task mix</h2><p>Adjust to reflect how you actually spend your time. Role: <strong id="selected-role"></strong></p></div><button class="reset" type="button" id="reset-mix">↻ Reset defaults</button></div>
         <div class="allocation"><span>Total allocated</span><strong><span id="total-allocation">100</span>% <small>/ 100%</small></strong></div>
         <div id="task-list" class="task-list"></div>
         <div class="step-actions"><button class="back-link" type="button" id="change-role">← Change role</button><button class="button button-dark" type="button" id="see-results">See results →</button></div>
@@ -32,7 +81,7 @@ import { roleGroups, taskNames, taskDescriptions, defaultMixes } from '../data/a
 
     <section class="assessment-step" id="results-step" hidden>
       <div class="inner results-inner">
-        <h1>Your AI impact profile</h1>
+        <h2 class="step-heading">Your AI impact profile</h2>
         <p>Based on your customized task mix as a <strong id="results-role"></strong></p>
         <aside class="disclaimer"><strong>Important:</strong> These are estimated heuristics based on current AI capabilities — not predictions about job loss or employment outcomes. Results reflect task-level impact, not individual outcomes.</aside>
         <div class="score-grid">
@@ -40,10 +89,24 @@ import { roleGroups, taskNames, taskDescriptions, defaultMixes } from '../data/a
           <article><span class="score-label">AI-augmented</span><p>Tasks where AI can significantly assist but humans remain essential</p><strong id="augment-score">0%</strong></article>
           <article><span class="score-label">Deeply human</span><p>Tasks requiring human judgment, relationships, and ethical reasoning</p><strong id="human-score">0%</strong></article>
         </div>
-        <h2>Top task drivers</h2><div id="top-drivers" class="drivers"></div>
-        <article class="meaning"><h2>What this means</h2><p id="meaning-copy"></p></article>
-        <article class="plan-cta"><h2>Ready to build your skills?</h2><p>Get a personalized AI skill development plan based on your assessment results.</p><a class="button button-dark" href="/skills">Build my skill plan →</a></article>
+        <h3>Top task drivers</h3><div id="top-drivers" class="drivers"></div>
+        <article class="meaning"><h3>What this means</h3><p id="meaning-copy"></p></article>
+        <article class="plan-cta"><h3>Ready to build your skills?</h3><p>Get a personalized AI skill development plan based on your assessment results.</p><a class="button button-dark" href="/skills/">Build my skill plan →</a></article>
         <button class="back-link" id="back-to-mix" type="button">← Back to task editor</button>
+      </div>
+    </section>
+
+    <section class="assessment-about" aria-labelledby="about-assessment">
+      <div class="inner">
+        <h2 id="about-assessment">About this assessment</h2>
+        <p class="about-lead">The AI impact assessment is a free, private tool for public health professionals. It estimates how much of your work AI could automate, assist with, or leave to people. You pick one of {roleCount} roles, adjust how your time splits across {taskCount} common public health tasks, and get a task-level profile in about five minutes.</p>
+        {faqs.map((item) => (
+          <div class="about-item">
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+        <p>Want help putting AI to work on your own tasks? See <a href="/coaching/">AI coaching and training</a> or read more <a href="/about/">about Mollie Williams</a>.</p>
       </div>
     </section>
   </main>
@@ -115,7 +178,7 @@ import { roleGroups, taskNames, taskDescriptions, defaultMixes } from '../data/a
   .steps .active { color: var(--ink); }
   .steps .active b { background: var(--ink); color: white; }
   .assessment-step { padding: clamp(3rem, 6vw, 5rem) 1.25rem 7rem; }
-  .assessment-step h1 { font-size: clamp(2.6rem, 4.5vw, 4.6rem); }
+  .assessment-step h1, .assessment-step .step-heading { margin: 0; font-size: clamp(2.6rem, 4.5vw, 4.6rem); }
   .assessment-step > .inner > p, .step-title p { margin: 1rem 0 2rem; }
   .search { display: flex; align-items: center; gap: .75rem; margin-bottom: 2.5rem; padding: 0 1rem; border: 1px solid var(--line); background: white; }
   .search input { width: 100%; height: 58px; border: 0; outline: 0; background: transparent; }
@@ -140,7 +203,7 @@ import { roleGroups, taskNames, taskDescriptions, defaultMixes } from '../data/a
   .stepper strong { min-width: 42px; text-align: center; }
   .step-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 2rem; }
   button.button:disabled { opacity: .45; cursor: not-allowed; }
-  .results-inner > h2 { margin: 3.5rem 0 1.5rem; font-size: 2rem; }
+  .results-inner > h3 { margin: 3.5rem 0 1.5rem; font-size: 2rem; }
   .disclaimer { margin: 2rem 0; padding: 1.25rem; border-left: 3px solid var(--gold); background: var(--soft); color: var(--muted); line-height: 1.55; }
   .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
   .score-grid article { position: relative; min-height: 230px; padding: 1.5rem; border-right: 1px solid var(--line); }
@@ -152,7 +215,14 @@ import { roleGroups, taskNames, taskDescriptions, defaultMixes } from '../data/a
   .drivers span { color: var(--muted); }
   .drivers em { font-size: .8rem; font-style: normal; }
   .meaning, .plan-cta { margin: 2.5rem 0; padding: 2rem; border: 1px solid var(--line); }
-  .meaning h2, .plan-cta h2 { font-size: 2rem; }
+  .meaning h3, .plan-cta h3 { font-size: 2rem; }
+  .assessment-about { padding: clamp(3rem, 6vw, 5rem) 1.25rem 6rem; border-top: 1px solid var(--line); background: var(--soft); }
+  .assessment-about h2 { font-size: clamp(2rem, 3.5vw, 3rem); }
+  .assessment-about .about-lead { margin: 1.25rem 0 2.5rem; font-size: 1.1rem; }
+  .assessment-about .about-item { margin-bottom: 2rem; }
+  .assessment-about h3 { margin-bottom: .6rem; font-size: 1.6rem; }
+  .assessment-about p { max-width: 46rem; line-height: 1.6; }
+  .assessment-about p a { text-decoration: underline; text-underline-offset: .2em; }
   .plan-cta { text-align: center; }
   @media (max-width: 700px) { .steps { gap: .35rem; overflow-x: auto; } .steps li:not(:last-child)::after { display: none; } .role-grid, .score-grid { grid-template-columns: 1fr; } .score-grid article { border-right: 0; border-bottom: 1px solid var(--line); } .step-title, .step-actions { align-items: stretch; flex-direction: column; } .task-row { grid-template-columns: 24px 1fr; } .stepper { grid-column: 2; } .drivers > div { grid-template-columns: 1fr; } }
 </style>

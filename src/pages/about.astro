@@ -3,14 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Arrow from '../components/Arrow.astro';
+
+const schema = [
+  {
+    '@type': 'ProfilePage',
+    '@id': 'https://molliewilliamsdrph.com/about/#webpage',
+    url: 'https://molliewilliamsdrph.com/about/',
+    name: 'About Mollie Williams, MPH, DrPH',
+    isPartOf: { '@id': 'https://molliewilliamsdrph.com/#website' },
+    mainEntity: { '@id': 'https://molliewilliamsdrph.com/#mollie' },
+  },
+];
 ---
 
-<BaseLayout title="About Mollie Williams, DrPH | AI in Public Health" description="Public health leader, writer, and practitioner exploring AI and the public health workforce.">
+<BaseLayout title="About Mollie Williams, MPH, DrPH | AI in Public Health" description="Mollie Williams, MPH, DrPH, leads evidence and policy work at Mission Mobile Medical and writes about AI and the public health workforce." schema={schema}>
   <Header active="about" />
   <main>
     <section class="about-hero">
-      <div class="about-intro"><p class="eyebrow">About</p><h1>Mollie Williams,<br />MPH, DrPH</h1><p>Public health leader, writer, and practitioner exploring the intersection of artificial intelligence and the public health workforce.</p></div>
-      <div class="image-panel"><img src="/images/mollie-headshot.jpeg" alt="Mollie Williams, DrPH" /></div>
+      <div class="about-intro"><p class="eyebrow">About</p><h1>Mollie Williams,<br />MPH, DrPH</h1><p>Mollie Williams is a public health leader and writer focused on how AI is changing the public health workforce. She is Vice President, Evidence and Insights and head of the Policy Center at Mission Mobile Medical.</p></div>
+      <div class="image-panel"><img src="/images/mollie-headshot.webp" alt="Portrait of Mollie Williams, DrPH" width="928" height="1120" fetchpriority="high" /></div>
     </section>
 
     <section class="about-copy">
@@ -18,7 +29,8 @@ import Arrow from '../components/Arrow.astro';
       <div>
         <p class="lead">What drives me? The belief that every community deserves the chance to be healthy.</p>
         <p>That’s why, in addition to serving as Vice President, Evidence and Insights and head of the Policy Center at Mission Mobile Medical, I spend my time writing and speaking about the intersection of AI and public health. We are living through a societal transformation, and I love sharing my knowledge and perspectives about this historical moment through my weekly Substack newsletter.</p>
-        <p>I hold an MPH from the University of Michigan at Ann Arbor and a DrPH from University of North Carolina at Chapel Hill. I’m also co-author of the leading public health textbook, <em>Health Program Planning and Evaluation.</em></p>
+        <p>I hold an MPH from the University of Michigan at Ann Arbor and a DrPH in Health Policy and Management from the University of North Carolina at Chapel Hill. I’m also co-author of the leading public health textbook, <em>Health Program Planning and Evaluation.</em></p>
+        <p>I previously lectured at Harvard Medical School, where I taught social medicine, health equity, and global health.</p>
       </div>
     </section>
 
@@ -34,10 +46,10 @@ import Arrow from '../components/Arrow.astro';
 
     <section class="cta" id="contact">
       <h2>Stay connected</h2>
-      <p>Follow along through the AI in Public Health newsletter on Substack — written for practitioners, not technologists.</p>
+      <p>Follow along through the AI in Public Health newsletter on Substack — written for practitioners, not technologists. To get in touch, email <a class="inline-link" href="mailto:mollie@molliewilliamsdrph.com">mollie@molliewilliamsdrph.com</a>.</p>
       <div class="button-row center">
         <a class="button button-dark" href="https://molliewilliamsdrph.substack.com/" target="_blank" rel="noreferrer">Subscribe on Substack <Arrow /></a>
-        <a class="button" href="https://molliewilliamsdrph.substack.com/about" target="_blank" rel="noreferrer">Contact me <Arrow /></a>
+        <a class="button" href="mailto:mollie@molliewilliamsdrph.com">Email Mollie <Arrow /></a>
       </div>
     </section>
   </main>
@@ -57,5 +69,6 @@ import Arrow from '../components/Arrow.astro';
   aside { max-width: 48rem; margin-top: 2.5rem; padding: 1.25rem 1.5rem; border-left: 3px solid var(--orange); background: white; color: var(--muted); line-height: 1.6; }
   .compact { min-height: 30rem; }
   .center { justify-content: center; }
+  .inline-link { text-decoration: underline; text-underline-offset: .2em; }
   @media (max-width: 760px) { .about-hero, .about-copy { grid-template-columns: 1fr; } .about-hero .image-panel { min-height: 30rem; grid-row: 1; } .about-copy { gap: 2rem; } }
 </style>
