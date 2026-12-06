@@ -12,7 +12,7 @@ const faqs = [
   { q: 'Which tool should I use, Claude or ChatGPT?', a: 'Both are good. I will help you choose based on your work and what you already pay for, and the skills carry over between them.' },
   { q: 'What should I bring to a session?', a: 'A real task you want help with, and a laptop with Claude or ChatGPT open. A paid account helps for agents and recurring tasks, but it is not required to start.' },
   { q: 'Do you work with teams outside of nonprofits?', a: 'Yes. I work with businesses, nonprofits, and foundations of any size.' },
-  { q: 'How much does AI coaching cost?', a: 'One-on-one coaching is $75 for 60 minutes or $100 for 90 minutes. Custom training for organizations is quoted after a conversation about your goals and team.' },
+  { q: 'How much does AI coaching cost?', a: 'One-on-one coaching is $150 for 60 minutes or $200 for 90 minutes, and the first 30-minute intro session is free. Custom training for organizations is quoted after a conversation about your goals and team.' },
 ];
 
 const schema = [
@@ -26,8 +26,9 @@ const schema = [
       'Coaching built around your real work: use Claude or ChatGPT well, set up an agent for a multistep job, and build recurring tasks that run daily or weekly.',
     provider: { '@id': 'https://molliewilliamsdrph.com/#mollie' },
     offers: [
-      { '@type': 'Offer', name: '60-minute coaching session', price: '75', priceCurrency: 'USD' },
-      { '@type': 'Offer', name: '90-minute coaching session', price: '100', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: 'Free 30-minute intro session', price: '0', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: '60-minute coaching session', price: '150', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: '90-minute coaching session', price: '200', priceCurrency: 'USD' },
     ],
   },
   {
@@ -54,7 +55,7 @@ const schema = [
 ];
 ---
 
-<BaseLayout title="AI Coaching and Training | Mollie Williams, DrPH" description="One-on-one AI coaching ($75 for 60 minutes, $100 for 90) and custom team training on Claude, ChatGPT, agents, and recurring tasks." schema={schema}>
+<BaseLayout title="AI Coaching and Training | Mollie Williams, DrPH" description="One-on-one AI coaching ($150 for 60 minutes, $200 for 90, free 30-minute intro) and custom team training on Claude, ChatGPT, agents, and recurring tasks." schema={schema}>
   <Header active="coaching" />
   <main>
     <section class="coaching-hero">
@@ -101,9 +102,10 @@ const schema = [
             <li><strong>Build a recurring task.</strong><span>Schedule work that runs daily or weekly on its own, like a Monday status report or a Friday summary of your week.</span></li>
           </ul>
           <div class="pricing" aria-label="Coaching session prices">
-            <div><span>60 minutes</span><strong>$75</strong></div>
-            <div class="featured-price"><span>90 minutes <small>Best value</small></span><strong>$100</strong><p>Enough time to build an agent or recurring task from start to finish.</p></div>
+            <div><span>60 minutes</span><strong>$150</strong></div>
+            <div class="featured-price"><span>90 minutes <small>Best value</small></span><strong>$200</strong><p>Enough time to build an agent or recurring task from start to finish.</p></div>
           </div>
+          <p class="intro-offer"><strong>Free 30-minute intro session.</strong> Not sure where to start? Book a free 30-minute intro session to talk through your work and see whether coaching is a good fit.</p>
           <a class="button button-dark" href={bookingLink}>Book one-on-one coaching <Arrow /></a>
         </div>
       </article>
@@ -201,6 +203,7 @@ const schema = [
   .pricing strong { font-family: 'DM Serif Display', Georgia, serif; font-size: 2.7rem; font-weight: 400; }
   .pricing small { display: inline-block; margin-left: .4rem; padding: .25rem .45rem; border-radius: 999px; background: var(--orange); color: white; font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
   .pricing p { margin: .65rem 0 0; font-size: .78rem; }
+  .intro-offer { margin: -1rem 0 2rem; max-width: 35rem; font-size: .95rem; }
   .training-card { background: var(--ink); color: white; }
   .training-card .service-intro { border-color: #44443f; }
   .training-card p, .training-card li { color: #d7d5cf; }
