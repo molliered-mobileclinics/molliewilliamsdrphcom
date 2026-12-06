@@ -1,7 +1,15 @@
 ---
-const { label, backHref = '/', backText = 'Back', image = '/images/hero-assess-train.webp', imageAlt = '' } = Astro.props;
+const {
+  label,
+  backHref = '/',
+  backText = 'Back',
+  image = '/images/hero-assess-train.webp',
+  imageAlt = '',
+  width = 1024,
+  height = 1024,
+} = Astro.props;
 ---
-<div class="utility-hero"><img src={image} alt={imageAlt} /></div>
+<div class="utility-hero"><img src={image} alt={imageAlt} width={width} height={height} fetchpriority="high" /></div>
 <div class="utility-bar">
   <a class="back-link" href={backHref}>← <span>{backText}</span></a>
   <span class="utility-label">{label}</span>
