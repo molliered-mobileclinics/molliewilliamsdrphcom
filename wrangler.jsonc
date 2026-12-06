@@ -1,7 +1,7 @@
 {
   // Cloudflare Workers config: serves the static Astro build in dist/.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "molliewilliamsdrph",
+  "name": "molliewilliamsdrphcom",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
