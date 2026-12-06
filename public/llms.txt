@@ -11,7 +11,7 @@ The assessment and skill builder run entirely in the visitor's browser. No answe
 - [Home](https://molliewilliamsdrph.com/): Overview of the site's tools and newsletter for public health professionals.
 - [AI impact assessment](https://molliewilliamsdrph.com/assess/): Free, confidential assessment that maps how AI may change day-to-day work across more than 20 public health roles.
 - [AI skill builder](https://molliewilliamsdrph.com/skills/): Builds a practical AI learning plan tailored to a public health role and level of readiness.
-- [AI coaching and training](https://molliewilliamsdrph.com/coaching/): One-on-one coaching ($75 for 60 minutes, $100 for 90 minutes) and custom team training for businesses and nonprofits using Claude, ChatGPT, agents, and recurring tasks.
+- [AI coaching and training](https://molliewilliamsdrph.com/coaching/): One-on-one coaching ($150 for 60 minutes, $200 for 90 minutes, with a free 30-minute intro session) and custom team training for businesses and nonprofits using Claude, ChatGPT, agents, and recurring tasks.
 - [About](https://molliewilliamsdrph.com/about/): Background on Mollie Williams and why she built the assessment.
 
 ## Elsewhere

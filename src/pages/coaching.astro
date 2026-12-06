@@ -5,9 +5,25 @@ import Footer from '../components/Footer.astro';
 import Arrow from '../components/Arrow.astro';
 
 const bookingLink = 'mailto:mollie@molliewilliamsdrph.com?subject=AI%20coaching%20and%20training%20inquiry';
+
+const serviceData = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'One-on-one AI coaching',
+  serviceType: 'AI coaching and training',
+  description: 'One-on-one coaching on using Claude and ChatGPT for real work, setting up agents, and building recurring tasks.',
+  url: 'https://molliewilliamsdrph.com/coaching/',
+  provider: { '@id': 'https://molliewilliamsdrph.com/#mollie' },
+  offers: [
+    { '@type': 'Offer', name: 'Intro session (30 minutes)', price: '0', priceCurrency: 'USD' },
+    { '@type': 'Offer', name: 'Coaching session (60 minutes)', price: '150', priceCurrency: 'USD' },
+    { '@type': 'Offer', name: 'Coaching session (90 minutes)', price: '200', priceCurrency: 'USD' },
+  ],
+};
 ---
 
 <BaseLayout title="AI Coaching and Training | Mollie Williams, DrPH" description="Practical one-on-one AI coaching and custom training for businesses and nonprofits using Claude, ChatGPT, agents, and recurring tasks.">
+  <script type="application/ld+json" set:html={JSON.stringify(serviceData)} slot="head" />
   <Header active="coaching" />
   <main>
     <section class="coaching-hero">
@@ -54,9 +70,10 @@ const bookingLink = 'mailto:mollie@molliewilliamsdrph.com?subject=AI%20coaching%
             <li><strong>Build a recurring task.</strong><span>Schedule work that runs daily or weekly on its own, like a Monday status report or a Friday summary of your week.</span></li>
           </ul>
           <div class="pricing" aria-label="Coaching session prices">
-            <div><span>60 minutes</span><strong>$75</strong></div>
-            <div class="featured-price"><span>90 minutes <small>Best value</small></span><strong>$100</strong><p>Enough time to build an agent or recurring task from start to finish.</p></div>
+            <div><span>60 minutes</span><strong>$150</strong></div>
+            <div class="featured-price"><span>90 minutes <small>Best value</small></span><strong>$200</strong><p>Enough time to build an agent or recurring task from start to finish.</p></div>
           </div>
+          <p class="intro-offer"><strong>Free 30-minute intro session.</strong> Not sure where to start? Book a free 30-minute intro session to talk through your work and see whether coaching is a good fit.</p>
           <a class="button button-dark" href={bookingLink}>Book one-on-one coaching <Arrow /></a>
         </div>
       </article>
@@ -157,6 +174,7 @@ const bookingLink = 'mailto:mollie@molliewilliamsdrph.com?subject=AI%20coaching%
   .pricing strong { font-family: 'DM Serif Display', Georgia, serif; font-size: 2.7rem; font-weight: 400; }
   .pricing small { display: inline-block; margin-left: .4rem; padding: .25rem .45rem; border-radius: 999px; background: var(--orange); color: white; font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
   .pricing p { margin: .65rem 0 0; font-size: .78rem; }
+  .intro-offer { margin: -1rem 0 2rem; max-width: 35rem; font-size: .95rem; }
   .training-card { background: var(--ink); color: white; }
   .training-card .service-intro { border-color: #44443f; }
   .training-card p, .training-card li { color: #d7d5cf; }
